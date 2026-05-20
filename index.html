@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Library Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>📚 Colorful Library Management System</h1>
+
+    <div class="top-section">
+        <a href="/add" class="btn">➕ Add New Book</a>
+
+        <form action="/search" method="POST" class="search-box">
+            <input type="text" name="keyword" placeholder="Search book...">
+            <button type="submit">🔍 Search</button>
+        </form>
+    </div>
+
+    <div class="book-grid">
+
+        {% for book in books %}
+        <div class="book-card">
+            <h2>{{ book[1] }}</h2>
+            <p><strong>Author:</strong> {{ book[2] }}</p>
+            <p><strong>Category:</strong> {{ book[3] }}</p>
+
+            <a href="/delete/{{ book[0] }}" class="delete-btn">❌ Delete</a>
+        </div>
+        {% endfor %}
+
+    </div>
+
+</div>
+</body>
+</html>
